@@ -1,0 +1,90 @@
+:root{
+  --plaster:#DCD9D2; --graphite:#26292C; --tape:#2F6FD6; --white:#FFFFFF;
+  --bg:var(--white); --ink:var(--graphite); --muted:#62666B; --line:#D4D1CA; --line-strong:#B8B4AB;
+  --accent:var(--tape); --on-accent:#fff; --focus:#2F6FD6;
+  --font-head:'Geologica',sans-serif; --font-body:'Geologica',sans-serif; --mono:'JetBrains Mono',monospace;
+  --r-btn:4px; --r-input:4px;
+}
+body{font-weight:400}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.sec-head h2{font-weight:800}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:22px;height:22px;border-left:5px solid var(--graphite);border-bottom:5px solid var(--graphite)}
+
+.hero{padding:32px 0 88px;background:var(--plaster)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,72px);line-height:1;font-weight:800;letter-spacing:-.035em;max-width:13ch}
+.lead{margin-top:20px;max-width:50ch;color:#4A4E53;font-size:18px}
+
+/* калькулятор */
+.calc{margin-top:32px;background:var(--white);padding:24px;border-radius:6px;border-top:6px solid var(--tape)}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--muted)}
+.calc-area{font-weight:700;font-size:26px;color:var(--ink)}
+.calc input[type=range]{--fill:26%;width:100%;margin:14px 0 18px;height:6px;border-radius:3px;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(90deg,var(--tape) var(--fill),#E2DFD8 var(--fill))}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:6px solid var(--tape);cursor:pointer}
+.calc input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--white);border:6px solid var(--tape)}
+.calc .chip{border-radius:4px}
+.calc-out{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.calc-out b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.calc-out p{color:var(--muted);font-size:15px}
+
+/* чертёж */
+.plan{background:var(--white);padding:28px 24px 20px;border-radius:6px;
+  background-image:linear-gradient(#EEF1F6 1px,transparent 1px),linear-gradient(90deg,#EEF1F6 1px,transparent 1px);background-size:20px 20px}
+.plan svg{width:100%;height:auto;overflow:visible}
+.wall path{fill:none;stroke:var(--graphite);stroke-width:8;stroke-linecap:square}
+.win path{stroke:#9DBAE8;stroke-width:8}
+.room-hl{fill:rgba(47,111,214,.14);stroke:var(--tape);stroke-width:2;stroke-dasharray:6 5}
+.label text{font-family:var(--font-body);font-size:16px;font-weight:700;text-anchor:middle;fill:var(--graphite)}
+.label .sq{font-family:var(--mono);font-size:13px;font-weight:500;fill:var(--muted)}
+.label .sm{font-size:12px;font-weight:500;fill:var(--muted)}
+.dim path{stroke:var(--tape);stroke-width:1.5;fill:none}
+.dim text{font-family:var(--mono);font-size:12px;fill:var(--tape);text-anchor:middle}
+.plan figcaption{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* тарифы */
+.tier{border:2px solid var(--graphite);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.tier h3{font-size:24px}
+.tier-price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.tier ul li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.tier-time{margin-top:auto;font-size:14px;color:var(--muted)}
+.tier-main{background:var(--graphite);color:#fff;--line:#44484D;--muted:#AEB2B7}
+.tier-main .tier-price{color:#8DB3F2}
+.extra{max-width:640px;margin-top:40px}
+
+.sec-plaster{background:var(--plaster)}
+.work .ba{border-radius:6px}
+.work .ba-handle{background:var(--white);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.work .ba-handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;
+  background:var(--white);display:grid;place-items:center;font-size:18px;color:var(--graphite);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.work figcaption{margin-top:14px;font-size:15px;color:#4A4E53}
+.work figcaption b{color:var(--ink)}
+
+/* этапы — настоящая последовательность */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-top:18px;border-top:6px solid var(--tape)}
+.steps li::before{content:counter(s);display:block;font-family:var(--mono);font-size:14px;color:var(--tape);margin-bottom:8px}
+.steps h3{font-size:22px}
+.steps p{margin-top:8px;font-size:15px;color:var(--muted)}
+
+.review{background:var(--white);padding:24px;border-radius:6px}
+
+.sec-graphite{background:var(--graphite);color:#fff;--muted:#AEB2B7;--line:#44484D}
+.order-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.foot{background:#1D1F22;color:#AEB2B7}
+
+@media (max-width:960px){
+  .hero-grid,.order-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .sec{padding:64px 0}
+  .hero{padding:16px 0 56px}
+  .top-phone{font-size:14px}
+  .calc{padding:18px}
+  .plan{padding:20px 12px 14px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+}
+.calc-out b{color:var(--ink)}

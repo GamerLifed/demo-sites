@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ровный угол — ремонт квартир под ключ</title>
+<meta name="description" content="Ремонт квартир в Москве и Новой Москве по фиксированной смете. Демо-проект.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span>Ровный угол</a>
+    <nav class="nav"><a href="#services">Виды ремонта</a><a href="#works">До и после</a><a href="#steps">Как работаем</a><a href="#faq">Вопросы</a></nav>
+    <a class="top-phone" href="tel:+79000000000">+7 900 000-00-00</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Ремонт квартиры по&nbsp;смете, которая не&nbsp;растёт</h1>
+      <p class="lead">Считаем всё до начала работ и фиксируем цену в договоре. Если в процессе понадобится что-то сверх сметы — только с вашего письменного согласия.</p>
+
+      <div class="calc" data-calc>
+        <div class="calc-row">
+          <label for="area">Площадь квартиры</label>
+          <output class="calc-area" data-area>54 м²</output>
+        </div>
+        <input id="area" type="range" min="20" max="150" step="1" value="54">
+        <div class="chips" data-chips="type">
+          <button class="chip" type="button" aria-pressed="false" data-rate="4500">Косметический</button>
+          <button class="chip" type="button" aria-pressed="true" data-rate="9000">Капитальный</button>
+          <button class="chip" type="button" aria-pressed="false" data-rate="14000">Под ключ</button>
+        </div>
+        <div class="calc-out">
+          <p>Работы — от <b data-out>486 000 ₽</b></p>
+          <a class="btn" href="#order">Вызвать замерщика</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="plan" aria-label="План двухкомнатной квартиры, 54 м²">
+      <svg viewBox="0 0 480 400" role="img">
+        <!-- выделенная комната -->
+        <rect x="40" y="40" width="230" height="190" class="room-hl"/>
+        <!-- стены -->
+        <g class="wall">
+          <path d="M40 40 H440 V360 H40 Z"/>
+          <path d="M270 40 V170 M270 214 V230 M40 230 H120 M164 230 H330 M372 230 H440 M330 230 V360"/>
+          <path d="M160 230 V360 M160 300 H40"/>
+        </g>
+        <g class="win"><path d="M110 40 H200 M340 40 H410 M440 90 V170"/></g>
+        <g class="label">
+          <text x="155" y="130">Комната</text><text x="155" y="152" class="sq">17,4 м²</text>
+          <text x="355" y="126">Спальня</text><text x="355" y="148" class="sq">12,1 м²</text>
+          <text x="385" y="290">Кухня</text><text x="385" y="312" class="sq">9,8 м²</text>
+          <text x="245" y="290">Прихожая</text>
+          <text x="100" y="262" class="sm">С/у</text><text x="100" y="336" class="sm">Ванная</text>
+        </g>
+        <!-- размеры -->
+        <g class="dim">
+          <path d="M40 18 H270 M40 12 V24 M270 12 V24"/><text x="155" y="12">5 750</text>
+          <path d="M270 18 H440 M440 12 V24"/><text x="355" y="12">4 250</text>
+          <path d="M462 40 V360 M456 40 H468 M456 360 H468"/><text x="472" y="200" transform="rotate(90 472 200)">8 000</text>
+          <path d="M18 40 V230 M12 40 H24 M12 230 H24"/><text x="12" y="135" transform="rotate(-90 12 135)">4 750</text>
+        </g>
+      </svg>
+      <figcaption>План 2-комнатной квартиры. Синим — капитальный ремонт комнаты: стяжка, штукатурка по маякам, электрика.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>Виды ремонта и цены</h2><p>Цена за квадратный метр пола, только работы. Материалы закупаем по чекам без наценки или вы покупаете сами.</p></div>
+    <div class="grid g3 tiers">
+      <article class="tier">
+        <h3>Косметический</h3>
+        <p class="tier-price">от 4 500 ₽/м²</p>
+        <ul><li>Обои или покраска стен</li><li>Ламинат, плинтус</li><li>Замена розеток и выключателей</li></ul>
+        <p class="tier-time">2–3 недели на 2-комнатную</p>
+      </article>
+      <article class="tier tier-main">
+        <h3>Капитальный</h3>
+        <p class="tier-price">от 9 000 ₽/м²</p>
+        <ul><li>Стяжка и выравнивание стен</li><li>Новая электрика и разводка труб</li><li>Плитка в санузле</li></ul>
+        <p class="tier-time">6–8 недель на 2-комнатную</p>
+      </article>
+      <article class="tier">
+        <h3>Под ключ</h3>
+        <p class="tier-price">от 14 000 ₽/м²</p>
+        <ul><li>Всё из капитального</li><li>Дизайн-проект и закупка материалов</li><li>Уборка и вывоз мусора</li></ul>
+        <p class="tier-time">8–12 недель на 2-комнатную</p>
+      </article>
+    </div>
+    <div class="extra">
+      <div class="price-row"><span>Санузел под ключ</span><b>от 120 000 ₽</b></div>
+      <div class="price-row"><span>Электрика, точка</span><b>от 1 200 ₽</b></div>
+      <div class="price-row"><span>Замер и смета</span><b>бесплатно</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-plaster" id="works">
+  <div class="wrap">
+    <div class="sec-head"><h2>До и после</h2><p>Потяните ползунок, чтобы сравнить. Иллюстрации — демо, в реальном проекте здесь фото объектов.</p></div>
+    <div class="grid g2">
+      <figure class="work">
+        <div class="ba">
+          <svg class="ba-before" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#B9B3A8"/><rect y="220" width="400" height="80" fill="#8E877B"/><path d="M60 40 L90 120 L70 180 M300 30 L280 90 L310 140" stroke="#6E675C" stroke-width="3" fill="none"/><rect x="230" y="70" width="110" height="110" fill="#CFCAC0" stroke="#7D766B" stroke-width="6"/><line x1="200" y1="0" x2="200" y2="50" stroke="#555" stroke-width="2"/><circle cx="200" cy="58" r="9" fill="#F4E9B8"/><path d="M0 222 Q100 212 200 226 T400 218" stroke="#6E675C" stroke-width="4" fill="none"/></svg>
+          <svg class="ba-after" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#EEF0EF"/><rect y="220" width="400" height="80" fill="#C49A6C"/><g stroke="#A97F55" stroke-width="2"><line x1="0" y1="246" x2="400" y2="246"/><line x1="0" y1="272" x2="400" y2="272"/><line x1="90" y1="220" x2="90" y2="246"/><line x1="230" y1="246" x2="230" y2="272"/><line x1="320" y1="220" x2="320" y2="246"/><line x1="150" y1="272" x2="150" y2="300"/></g><rect y="214" width="400" height="8" fill="#fff"/><rect x="230" y="70" width="110" height="110" fill="#CFE0F6" stroke="#fff" stroke-width="8"/><rect x="40" y="150" width="140" height="70" rx="10" fill="#2F6FD6"/><rect x="40" y="132" width="140" height="30" rx="10" fill="#2557AD"/><line x1="200" y1="0" x2="200" y2="40" stroke="#26292C" stroke-width="2"/><path d="M178 40 H222 L212 64 H188 Z" fill="#26292C"/></svg>
+          <span class="ba-handle"></span>
+          <input type="range" min="0" max="100" value="46" aria-label="Сравнить до и после: комната">
+        </div>
+        <figcaption><b>Комната 17 м², Коммунарка.</b> Стяжка, штукатурка по маякам, инженерная доска. 5 недель.</figcaption>
+      </figure>
+      <figure class="work">
+        <div class="ba">
+          <svg class="ba-before" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#9FB0A8"/><g stroke="#7F928A" stroke-width="2"><path d="M0 50 H400 M0 100 H400 M0 150 H400 M0 200 H400 M80 0 V240 M160 0 V240 M240 0 V240 M320 0 V240"/></g><rect y="240" width="400" height="60" fill="#7B6E62"/><rect x="40" y="150" width="200" height="90" rx="6" fill="#E6E2D6" stroke="#B3AD9F" stroke-width="4"/><path d="M290 120 v60 M330 120 v60" stroke="#8A6F4B" stroke-width="6"/><path d="M120 60 L160 110 L140 150" stroke="#5E6F67" stroke-width="3" fill="none"/></svg>
+          <svg class="ba-after" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#F4F4F2"/><g stroke="#DADAD6" stroke-width="2"><path d="M0 75 H400 M0 150 H400 M0 225 H400 M133 0 V300 M266 0 V300"/></g><rect y="240" width="400" height="60" fill="#3B3F44"/><rect x="40" y="160" width="210" height="80" rx="14" fill="#fff" stroke="#D0D3D6" stroke-width="3"/><rect x="300" y="60" width="70" height="90" rx="8" fill="#CFE0F6" stroke="#B6C3D3" stroke-width="3"/><path d="M60 160 V110 H90" stroke="#26292C" stroke-width="5" fill="none"/><rect x="290" y="170" width="90" height="70" fill="#2F6FD6"/></svg>
+          <span class="ba-handle"></span>
+          <input type="range" min="0" max="100" value="54" aria-label="Сравнить до и после: ванная">
+        </div>
+        <figcaption><b>Ванная 4,2 м², Троицк.</b> Новая разводка, гидроизоляция, крупноформатная плитка. 3 недели.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="steps">
+  <div class="wrap">
+    <div class="sec-head"><h2>Как работаем</h2></div>
+    <ol class="steps">
+      <li><h3>Замер</h3><p>Приезжаем в удобное время, обмеряем лазером, фотографируем узлы.</p></li>
+      <li><h3>Смета</h3><p>Через 2 дня присылаем смету по каждой позиции и график работ.</p></li>
+      <li><h3>Договор</h3><p>Фиксируем цену, сроки и штраф за просрочку. Оплата по этапам.</p></li>
+      <li><h3>Работы</h3><p>Фотоотчёт в Telegram каждый вечер. Скрытые работы принимаете до закрытия.</p></li>
+      <li><h3>Приёмка</h3><p>Проходим квартиру по чек-листу. Гарантия на работы — 2 года.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec-plaster" id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><h2>Отзывы</h2></div>
+    <div class="grid g3">
+      <figure class="review"><blockquote>Смета в итоге отличалась на 3% — из-за того, что мы сами решили поменять плитку. Каждый вечер приходили фото, на объект почти не ездили.</blockquote><figcaption>Андрей Н., капитальный ремонт, 62 м²</figcaption></figure>
+      <figure class="review"><blockquote>Делали ванную за три недели, как и обещали. Понравилось, что перед плиткой позвали проверить гидроизоляцию.</blockquote><figcaption>Светлана Р., санузел под ключ</figcaption></figure>
+      <figure class="review"><blockquote>Косметика в однушке под сдачу. Быстро, чисто, мусор вывезли сами. Квартиру сдали через неделю после окончания.</blockquote><figcaption>Павел Д., косметический ремонт</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Вопросы</h2></div>
+    <div class="faq">
+      <details><summary>Может ли смета вырасти в процессе?</summary><p>Только если вы меняете объём работ или материалы. Каждое изменение оформляем допсоглашением до начала работ.</p></details>
+      <details><summary>Кто покупает материалы?</summary><p>Как удобнее: мы закупаем по чекам без наценки или вы покупаете по нашему списку.</p></details>
+      <details><summary>Можно жить в квартире во время ремонта?</summary><p>При косметическом — да, делаем по комнатам. При капитальном лучше переехать: пыль и шум неизбежны.</p></details>
+      <details><summary>Какая гарантия?</summary><p>2 года на все работы по договору. Выезжаем на гарантийный случай в течение 3 дней.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-graphite" id="order">
+  <div class="wrap order-grid">
+    <div class="sec-head"><h2>Бесплатный замер</h2><p>Оставьте телефон — согласуем время. Замерщик приедет со всеми образцами материалов.</p></div>
+    <form class="form" novalidate>
+      <div class="grid g2">
+        <label class="field">Имя<input name="name" placeholder="Как к вам обращаться" required></label>
+        <label class="field">Телефон<input name="phone" type="tel" placeholder="+7 900 000-00-00" required></label>
+      </div>
+      <label class="field">Что планируете<select name="type"><option>Капитальный ремонт</option><option>Косметический ремонт</option><option>Под ключ с дизайн-проектом</option><option>Только санузел</option></select></label>
+      <button class="btn" type="submit">Записаться на замер</button>
+      <p class="form-note">Демо-форма: данные никуда не отправляются.</p>
+      <p class="form-ok" tabindex="-1">Заявка на замер принята. Это демо, поэтому звонка не будет.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot" id="contacts">
+  <div class="wrap">
+    <span><b>Ровный угол</b>, Москва и Новая Москва</span>
+    <span>Пн–Сб 9:00–20:00, <a href="tel:+79000000000">+7 900 000-00-00</a></span>
+    <span class="demo-badge">Демо-проект. Компания вымышлена</span>
+  </div>
+</footer>
+
+<script src="../_base/base.js"></script>
+<script>
+(() => {
+  const c = document.querySelector('[data-calc]'), r = c.querySelector('#area');
+  let rate = 9000;
+  const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+  const upd = () => {
+    c.querySelector('[data-area]').textContent = r.value + ' м²';
+    c.querySelector('[data-out]').textContent = fmt(Math.round(r.value * rate / 1000) * 1000);
+    r.style.setProperty('--fill', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+  };
+  r.addEventListener('input', upd);
+  c.addEventListener('pick', e => { rate = +e.detail.dataset.rate; upd(); });
+  upd();
+})();
+</script>
+</body>
+</html>
