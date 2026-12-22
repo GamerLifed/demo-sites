@@ -1,0 +1,349 @@
+/* «Лак и точка». Цвет страницы меняется одним атрибутом data-lak у <html>: лак и поле всегда в паре, один тёмный, другой светлый. */
+@font-face { font-family: Marmelad; src: url(../fonts/marmelad.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Commissioner; src: url(../fonts/commissioner.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --lak: #8B1230; --na-lake: #FCE4E8;   /* цвет лака и текст на нём */
+  --pole: #F4C1CA; --na-pole: #5A0A1F;  /* цвет поля и текст на нём */
+  --ink: #3A0A18;                       /* текст на белом */
+  --m: 56px;                            /* поля страницы */
+  /* кнопки: --kn на белом, --knp на поле. Светлый лак на светлом теряется, поэтому берём тёмный цвет пары */
+  --kn: var(--lak); --na-kn: var(--na-lake); --knp: var(--lak); --na-knp: var(--na-lake);
+  --kaplya: 52% 48% 50% 50% / 54% 54% 46% 46%;
+}
+[data-lak=roza]       { --lak: #EAA0AE; --na-lake: #12302A; --pole: #1F473D; --na-pole: #FBDCE2; --ink: #12302A; }
+[data-lak=moloko]     { --lak: #F3E7E0; --na-lake: #4A2A22; --pole: #7A4A3D; --na-pole: #FBF0EA; --ink: #3D221B; }
+[data-lak=shalfey]    { --lak: #8DA891; --na-lake: #12271A; --pole: #F6E5A6; --na-pole: #22402C; --ink: #1B3323; }
+[data-lak=djinsa]     { --lak: #2F4E78; --na-lake: #E9F1F9; --pole: #B9D2E8; --na-pole: #162C4A; --ink: #162C4A; }
+[data-lak=chernosliv] { --lak: #3A2036; --na-lake: #F0E2F1; --pole: #CFB3DC; --na-pole: #2C1429; --ink: #2C1429; }
+[data-lak=roza], [data-lak=moloko] { --kn: var(--pole); --na-kn: var(--na-pole); }
+[data-lak=shalfey] { --kn: var(--na-pole); --na-kn: var(--pole); --knp: var(--na-pole); --na-knp: var(--pole); }
+
+/* ---------- основа ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 18px/1.5 Commissioner, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .h3, .big, .logo, #imya-laka { font-family: Marmelad, Georgia, serif; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5.2vw, 84px); line-height: 1; }
+h3, .h3 { font-size: 27px; line-height: 1.15; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+i { font-style: normal; }
+section { position: relative; padding: 120px var(--m); }
+[hidden] { display: none !important; }
+.pole { background: var(--pole); color: var(--na-pole); }
+.lak { background: var(--lak); color: var(--na-lake); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.propusk:focus { z-index: 20; left: 12px; top: 12px; width: auto; height: auto; padding: 12px 20px; clip-path: none; background: #fff; color: var(--ink); border-radius: 20px; }
+:focus-visible, label:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px; border: 0; border-radius: 30px; background: var(--knp); color: var(--na-knp); font-weight: 600; font-size: 19px; line-height: 1.15; cursor: pointer; }
+.btn:active, .hochu:active, .knopki button:active { transform: scale(.97); }
+/* капля лака: точка в заголовке, логотип, значок бота */
+.kap { display: inline-block; width: .33em; height: .31em; border-radius: var(--kaplya); background: radial-gradient(circle at 34% 28%, #fff9 0 9%, #fff0 20%), var(--lak); box-shadow: 0 .015em .03em #0004; }
+
+/* ---------- шапка ---------- */
+.shapka { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: 20px var(--m); color: var(--na-pole); }
+.logo { font-size: 27px; line-height: 1; text-decoration: none; white-space: nowrap; }
+.logo .kap { width: .3em; height: .28em; margin-left: .06em; }
+.demo-znak { margin-right: auto; font-size: 15px; opacity: .8; white-space: nowrap; }
+.shapka nav { display: flex; gap: 10px; }
+.shapka nav a { padding: 9px 12px; border-radius: 20px; text-decoration: none; white-space: nowrap; }
+.shapka nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.menu-kn { display: none; min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; cursor: pointer; }
+
+/* ---------- 1. первый экран ---------- */
+/* clip, а не hidden: с hidden экран прокручивается внутри себя, когда цвет выбирают с клавиатуры */
+.hero { min-height: max(760px, 56vw); padding-top: 124px; overflow: hidden; overflow: clip; }
+h1 { position: relative; z-index: 1; font-size: clamp(50px, 6.9vw, 136px); line-height: 1.04; }
+h1 span { display: block; }
+h1 em { font-style: normal; white-space: nowrap; }
+h1 .kap { margin-left: .05em; }
+.ruka { position: absolute; z-index: 2; pointer-events: none; visibility: hidden; }
+.gotovo .ruka { visibility: visible; }
+.sloi img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.sloi .ten { opacity: .55; }
+.sloi .sl { opacity: 0; }
+[data-lak=vishnya] .sl-vishnya, [data-lak=roza] .sl-roza, [data-lak=moloko] .sl-moloko,
+[data-lak=shalfey] .sl-shalfey, [data-lak=djinsa] .sl-djinsa, [data-lak=chernosliv] .sl-chernosliv { opacity: 1; }
+
+.primerka { position: absolute; z-index: 3; left: var(--m); bottom: 60px; width: 390px; }
+.primerka legend { padding: 0; }
+#imya-laka { display: block; font-size: 34px; line-height: 1; margin: 2px 0 14px; }
+.kapli { display: flex; gap: 12px; margin-bottom: 26px; }
+.kapli label { position: relative; width: 50px; height: 47px; border-radius: var(--kaplya); background: radial-gradient(circle at 34% 28%, #fffc 0 8%, #fff0 19%), var(--c); box-shadow: 0 2px 5px #0003; cursor: pointer; }
+.kapli label:has(:checked) { outline: 2.5px solid currentColor; outline-offset: 4px; }
+.kapli label:has(:focus-visible) { outline-width: 4px; }
+.cta { display: flex; align-items: center; gap: 20px; }
+.cta small { font-size: 17px; line-height: 1.3; }
+
+/* ---------- 2. работы ---------- */
+.zagolovok { display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: end; }
+.zagolovok p { max-width: 27em; }
+.setka { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 76px 28px; margin-top: 76px; }
+.lenta-rabot { display: contents; }
+figure { min-width: 0; }
+figure img { width: 100%; object-fit: cover; background: #0000000a; }
+figcaption { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; padding-top: 16px; }
+figcaption p { font-size: 17px; }
+.hochu { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 19px 0 15px; border: 2px solid var(--ink); border-radius: 24px; background: none; font-weight: 600; font-size: 16px; white-space: nowrap; cursor: pointer; }
+.hochu::before { content: ""; width: 13px; height: 12px; border-radius: 50%; background: var(--kn); }
+.hochu:hover { background: var(--kn); border-color: var(--kn); color: var(--na-kn); }
+.hochu:hover::before { background: currentColor; }
+figcaption .hochu { grid-area: 1 / 2 / 3 / 3; align-self: start; }
+.r1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+.r1 img { aspect-ratio: 7 / 8.6; object-position: 50% 100%; }
+.svoya { grid-column: 1 / 8; grid-row: 1 / 3; align-self: end; max-width: 25em; }
+.svoya h3 { font-size: 36px; margin-bottom: 12px; }
+.svoya .hochu { margin-top: 20px; }
+.r2, .r3 { grid-column: 8 / 13; }
+.r2 img { aspect-ratio: 1; }
+.r3 img { aspect-ratio: 5 / 6; }
+.r4 { grid-column: 1 / 5; } .r5 { grid-column: 5 / 9; margin-top: 90px; } .r6 { grid-column: 9 / 13; }
+.r4 img, .r5 img, .r6 img { aspect-ratio: 7 / 9; }
+
+/* ---------- 3. визит ---------- */
+.vizit { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 46px 40px; padding-bottom: 110px; overflow: hidden; overflow: clip; }
+.vizit h2 { grid-column: 1 / 3; }
+.podskaz { align-self: start; max-width: 17em; font-size: 17px; }
+.ruka2 { position: absolute; left: 0; bottom: -6px; width: 64vw; aspect-ratio: 3 / 2; pointer-events: none; }
+.ruka2 img { transform: scaleX(-1); }
+/* ноготь на фото — кнопка: пустое колечко, после нажатия точка */
+.nogot { position: absolute; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer; }
+.nogot::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; border: 2px solid var(--na-lake); border-radius: 50%; background: var(--lak); }
+.nogot[aria-pressed=true]::before { width: 16px; height: 16px; background: var(--na-lake); }
+.nogot:hover::before { width: 18px; height: 18px; }
+.nogot:disabled { display: none; }
+.nogot:focus-visible { outline-color: var(--na-pole); outline-offset: 0; }
+.spisok { position: relative; z-index: 1; grid-column: 2; min-width: 0; }
+.str { position: relative; display: grid; grid-template-columns: 34px auto 1fr auto; align-items: end; gap: 2px 16px; padding: 17px 0; border-radius: 12px; cursor: pointer; }
+.nog { width: 25px; height: 35px; align-self: center; border: 2.5px solid currentColor; border-radius: 50% 50% 44% 44% / 60% 60% 34% 34%; }
+.str:has(:checked) .nog { background: linear-gradient(105deg, #fff0 30%, #fff9 38%, #fff0 50%), var(--lak); }
+.str .big { font-size: 33px; line-height: 1.1; white-space: nowrap; }
+.str small { grid-column: 2 / 5; font-size: 17px; opacity: .85; }
+.str:has(:disabled) { cursor: default; }
+.str:has(:disabled) > :not(small) { opacity: .45; }
+.tochki { height: 5px; margin-bottom: 9px; background: radial-gradient(circle, currentColor 1.7px, #0000 2.1px) 0 50% / 11px 5px repeat-x; opacity: .55; }
+.spisok .h3 { padding: 0; margin-bottom: 6px; }
+.spisok fieldset + fieldset { margin-top: 34px; }
+.itog { display: flex; align-items: center; gap: 26px; margin-top: 26px; padding: 22px 24px 22px 30px; border-radius: 30px; background: var(--lak); color: var(--na-lake); }
+.itog .big { display: block; font-size: 50px; line-height: 1; white-space: nowrap; }
+.itog small { display: block; margin-top: 6px; font-size: 16.5px; }
+.itog .btn { margin-left: auto; background: var(--na-lake); color: var(--lak); white-space: nowrap; }
+[data-lak=roza] .itog .btn, [data-lak=moloko] .itog .btn { color: var(--na-pole); }
+[data-lak=shalfey] .itog .btn { color: var(--pole); }
+
+/* ---------- 4. бот ---------- */
+.zapis { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 90px; align-items: center; padding-block: 96px; }
+.opisanie { max-width: 24em; margin-top: 26px; font-size: 22px; line-height: 1.45; }
+.master-kn { margin-top: 38px; border: 2px solid; background: none; color: var(--na-lake); }
+.snoska { margin-top: 16px; font-size: 16px; opacity: .9; }
+.chat { display: flex; flex-direction: column; height: 760px; border-radius: 30px; overflow: hidden; background: #fff; color: var(--ink); }
+.chat-verh { display: flex; align-items: center; gap: 13px; padding: 17px 20px; border-bottom: 1px solid #0001; line-height: 1.25; }
+.chat-verh .kap { width: 42px; height: 40px; }
+.chat-verh b { font-weight: 600; }
+.chat-verh small { display: block; font-weight: 400; font-size: 14.5px; opacity: .78; }
+.chat-lenta { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 9px; padding: 18px; background: #F6EFF0; background: color-mix(in srgb, var(--pole) 26%, #fff); font-size: 16.5px; line-height: 1.4; }
+.chat-lenta:focus-visible { outline-offset: -4px; }
+.chat-lenta > * { flex: none; }
+.chat-lenta > :first-child { margin-top: auto; }            /* пока сообщений мало, они внизу */
+.bot, .ya { max-width: 84%; padding: 11px 15px; overflow-wrap: anywhere; }
+.bot { align-self: flex-start; border-radius: 20px 20px 20px 6px; background: #fff; }
+.ya { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--kn); color: var(--na-kn); }
+.ya img { width: 190px; border-radius: 12px; margin: -3px -7px; }
+.pechataet::after { content: "печатает…"; opacity: .7; }
+.umeet { margin: auto; padding: 0 12px 8px; max-width: 300px; text-align: center; font-size: 15.5px; }     /* как описание бота в Telegram */
+.umeet .kap { width: 74px; height: 70px; margin-bottom: 12px; }
+.umeet b { display: block; margin-bottom: 4px; font-weight: 600; }
+.cherta { align-self: center; padding: 6px 14px; font-size: 14.5px; opacity: .8; }
+.knopki { display: grid; grid-template-columns: repeat(var(--v, 2), minmax(0, 1fr)); gap: 7px; }
+.knopki button { min-height: 46px; padding: 5px 8px; border: 0; border-radius: 15px; background: #fff; color: var(--ink); font-weight: 600; font-size: 15.5px; line-height: 1.15; cursor: pointer; }
+.knopki button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--kn); }
+.knopki .glavnaya, .knopki .vybrano { background: var(--kn); color: var(--na-kn); }
+.knopki button:disabled:not(.vybrano) { opacity: .42; cursor: default; }
+.knopki .net { text-decoration: line-through; }
+.knopki .shire { grid-column: 1 / -1; }
+.knopki .dve { grid-column: span 2; }
+.chat-niz { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-top: 1px solid #0001; }
+.chat-niz #imya { flex: 1; min-width: 0; height: 50px; padding: 0 18px; border: 2px solid color-mix(in srgb, var(--ink) 45%, #fff); border-radius: 25px; background: #fff; }
+.chat-niz .btn { min-height: 50px; padding: 0 20px; background: var(--kn); color: var(--na-kn); font-size: 17px; }
+.soglasie { flex: 1 0 100%; display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: 15.5px; line-height: 1.25; cursor: pointer; }
+.soglasie input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--kn); }
+.soglasie:has(:focus-visible) { outline-offset: -2px; }
+.soglasie input:focus-visible { outline: none; }             /* рамка уже вокруг всей строки */
+
+/* вид мастера: сообщение о записи и расписание дня */
+.s-masterom .opisanie, .s-masterom .snoska { display: none; }
+.s-masterom h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.master { margin-top: 26px; padding: 22px; border-radius: 26px; background: #fff; color: var(--ink); }
+.master h3 { font-size: 24px; }
+.master .uvedomlenie { margin: 0 0 18px; padding: 14px 17px; border-radius: 18px; background: color-mix(in srgb, var(--pole) 34%, #fff); font-size: 16.5px; line-height: 1.4; }
+.master .uvedomlenie b { display: block; }
+.den { position: relative; margin-top: 14px; height: calc(var(--chasov) * 30px); font-size: 14.5px; line-height: 1.2; }
+.den > i { position: absolute; left: 0; right: 0; height: 1px; background: color-mix(in srgb, var(--ink) 14%, #fff); }
+.den > i::before { content: attr(data-chas); position: absolute; top: -9px; padding-right: 8px; background: #fff; }
+.den div { position: absolute; left: 56px; right: 0; display: flex; align-items: center; overflow: hidden; padding: 0 12px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 9%, #fff); }
+.den .novaya { background: var(--kn); color: var(--na-kn); font-weight: 600; }
+
+/* ---------- 5. полтора часа ---------- */
+.chas { display: grid; grid-template-columns: 5fr 7fr; gap: 52px 64px; align-items: start; }
+.chas h2 { grid-column: 1 / 3; }
+.foto { width: 100%; aspect-ratio: 7 / 9; object-fit: cover; }
+.shagi { list-style: none; padding: 0; margin-bottom: 26px; }
+.shagi li { margin-bottom: 21px; }
+.shagi .big { display: block; margin: 0 0 7px calc(var(--s) / 90 * 100%); font-size: 25px; line-height: 1.2; white-space: nowrap; }
+.shagi small { margin-left: 10px; font: 400 16.5px Commissioner, sans-serif; letter-spacing: 0; opacity: .85; }
+.shagi i { display: block; height: 36px; margin-left: calc(var(--s) / 90 * 100%); width: max(26px, calc(var(--d) / 90 * 100%)); border-radius: 18px; background: var(--pole); }
+.shagi .cvet i { background: linear-gradient(174deg, #fff0 16%, #fff7 26%, #fff0 40%), var(--lak); box-shadow: inset 0 0 0 2px var(--kn); }
+.shagi .sprava .big { margin-left: 0; text-align: right; margin-right: calc((90 - var(--s) - var(--d)) / 90 * 100%); }
+.paket { grid-column: 1 / 3; display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; margin-top: 44px; }
+.paket h3 { font-size: 44px; line-height: 1.08; }
+.paket p { margin-top: 20px; font-size: 19px; }
+.paket img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ---------- 6. дорога ---------- */
+.doroga { display: grid; grid-template-columns: 7.4fr 4.6fr; padding: 0; }
+.doroga > img { width: 100%; height: 660px; object-fit: cover; }
+.doroga > div { align-self: center; padding: 70px var(--m) 60px 60px; }
+.doroga p { margin-top: 20px; }
+.doroga svg { width: 100%; margin-top: 34px; }
+.doroga .dom { fill: var(--lak); }
+.doroga small { display: block; margin-top: 10px; font-size: 15px; opacity: .85; }
+
+/* ---------- 7. вопросы, 8. подвал ---------- */
+.voprosy { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; }
+details { border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 22%, #fff); }
+summary { position: relative; padding: 19px 44px 19px 0; font: 400 27px/1.15 Marmelad, serif; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 15px; height: 14px; margin-top: -7px; border: 2.5px solid var(--kn); border-radius: 50%; }
+[open] > summary::after { background: var(--kn); }
+details p { padding: 0 44px 22px 0; max-width: 36em; }
+footer { padding: 84px var(--m) 40px; }
+.imya-vo-vsyu { font-size: clamp(64px, 15.5vw, 250px); line-height: .95; white-space: nowrap; }
+.imya-vo-vsyu .kap { width: .27em; height: .25em; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #fff0 20%), var(--pole); }
+.tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 44px; }
+.tri a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+footer > small { display: block; max-width: 56em; margin-top: 44px; font-size: 15.5px; opacity: .92; }
+.niz { display: none; }
+
+/* ---------- движение: только в ответ на действие и один раз при открытии ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; } /* капля растекается от выбранного цвета, см. app.js */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero:not(.gotovo) h1 .kap { scale: 0; }
+  .gotovo .ruka { animation: podnyalas .9s cubic-bezier(.2, .8, .25, 1) both; }
+  .gotovo h1 .kap { animation: kapnula .3s .72s cubic-bezier(.3, 1.6, .6, 1) both; }
+  .bot, .ya, .knopki { animation: poyavilos .22s ease-out both; }
+}
+@keyframes podnyalas { from { translate: 0 62vh; } }
+@keyframes kapnula { from { scale: 0; } }
+@keyframes poyavilos { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1240px) {
+  .shagi .sprava-tel .big { margin-left: 0; text-align: right; margin-right: calc((90 - var(--s) - var(--d)) / 90 * 100%); }
+  .zapis { gap: 50px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .vizit { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 36px 28px; }
+  .ruka2 { width: 55vw; }
+  .str .big { font-size: 23px; }
+  .itog { gap: 14px; padding: 20px; }
+  .itog .btn { padding: 0 18px; font-size: 17px; }
+  figcaption { grid-template-columns: 1fr; }
+  figcaption .hochu { grid-area: auto; justify-self: start; margin-top: 8px; }
+  .zapis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .doroga { grid-template-columns: 1fr 1fr; }
+  .doroga > div { padding: 50px var(--m) 50px 36px; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 760px) {
+  :root { --m: 20px; }
+  body { font-size: 17px; }
+  section { padding: 76px var(--m); }
+  .shapka { padding: 12px var(--m); flex-wrap: wrap; }
+  .demo-znak { font-size: 14px; }
+  .menu-kn { display: block; }
+  .js .shapka nav { display: none; width: 100%; flex-direction: column; gap: 0; padding: 8px; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 12px 34px #0003; }
+  .js .shapka nav.otkryto { display: flex; }
+  .shapka nav a { padding: 13px 14px; font-size: 20px; }
+
+  .hero { min-height: 760px; padding-top: 80px; }
+  h1 { font-size: min(51px, 13.6vw); line-height: 1.02; }
+  .primerka { left: 0; right: 0; bottom: 0; width: auto; padding: 22px var(--m) 8px; background: #fff; color: var(--ink); }
+  .primerka .btn { background: var(--kn); color: var(--na-kn); }
+  #imya-laka { font-size: 30px; margin-bottom: 12px; }
+  .kapli { justify-content: space-between; gap: 0; margin-bottom: 22px; }
+  .kapli label { width: 46px; height: 43px; }
+  .cta { gap: 16px; }
+  .cta .btn { flex: 1; padding: 0 18px; white-space: nowrap; }
+  .cta small { font-size: 16px; }
+
+  .zagolovok { grid-template-columns: 1fr; gap: 16px; }
+  .setka { display: block; margin-top: 30px; }
+  .lenta-rabot { display: flex; gap: 14px; margin: 0 calc(-1 * var(--m)); padding: 4px var(--m) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--m); }
+  figure { flex: 0 0 292px; margin: 0 !important; scroll-snap-align: start; }
+  figure img { aspect-ratio: 7 / 8 !important; }
+  figcaption { grid-template-columns: 1fr; }
+  figcaption .hochu { grid-area: auto; justify-self: start; margin-top: 8px; }
+  .svoya { margin-top: 42px; }
+  .svoya h3 { font-size: 30px; }
+
+  .vizit, .zapis, .chas, .doroga, .voprosy { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .vizit h2, .chas h2, .spisok { grid-column: 1; }
+  .vizit { padding-bottom: 76px; }
+  .podskaz { max-width: none; }
+  .ruka2 { position: relative; left: -20px; bottom: auto; width: 510px; margin: -34px 0 -44px; }
+  .ruka2 .ten { -webkit-mask-image: linear-gradient(#000 74%, #0000 97%); mask-image: linear-gradient(#000 74%, #0000 97%); }
+  .str { grid-template-columns: 24px auto 1fr auto; gap: 2px 12px; padding: 14px 0; }
+  .str .big { font-size: 23px; letter-spacing: -.02em; }
+  .str small { font-size: 16px; }
+  .nog { width: 22px; height: 31px; }
+  .tochki { margin-bottom: 6px; }
+  .itog { gap: 12px; padding: 18px 18px 18px 22px; }
+  .itog .big { font-size: 36px; }
+  .itog small { font-size: 15px; }
+  .itog .btn { padding: 0 17px; font-size: 16px; }
+  #itog-cvet { display: none; }
+
+  .opisanie { margin-top: 18px; font-size: 19px; }
+  .master-kn { margin-top: 24px; }
+  .chat { height: min(640px, 86vh); height: min(640px, 86svh); margin: 0 -8px; }
+  .master { margin: 24px -8px 0; padding: 18px; }
+  .s-masterom .chat { display: none; }        /* на телефоне вид мастера встаёт на место чата */
+
+  .chas .foto { aspect-ratio: 5 / 4; object-position: 50% 60%; }
+  .shagi .big { font-size: 21px; }
+  .shagi small { font-size: 15px; margin-left: 7px; }
+  .shagi i { height: 32px; }
+  .paket { grid-column: 1; grid-template-columns: 1fr; gap: 26px; margin-top: 14px; }
+  .paket h3 { font-size: 33px; }
+  .paket p { font-size: 17px; }
+
+  .doroga { gap: 0; }
+  .doroga > img { height: 330px; }
+  .doroga > div { padding: 44px var(--m) 60px; }
+  summary { font-size: 23px; }
+  .imya-vo-vsyu { font-size: 15.4vw; letter-spacing: -.03em; }
+  .tri { grid-template-columns: 1fr; gap: 16px; }
+  footer { padding-bottom: 110px; }
+
+  .niz { position: fixed; z-index: 6; inset: auto 0 0; display: flex; align-items: center; gap: 12px; padding: 10px var(--m) calc(10px + env(safe-area-inset-bottom)); background: #fff; color: var(--ink); box-shadow: 0 -6px 24px #0002; }
+  .niz .kap { width: 30px; height: 28px; }
+  .niz .big { display: block; font-size: 24px; line-height: 1; }
+  .niz small { font-size: 14.5px; }
+  .niz .btn { min-height: 50px; margin-left: auto; padding: 0 20px; background: var(--kn); color: var(--na-kn); font-size: 17px; }
+}
+@media (max-width: 350px) {
+  .kapli label { width: 40px; height: 38px; }
+  .cta { gap: 12px; }
+  .cta small { font-size: 14px; }
+  .shagi .big { font-size: 19px; }
+  .shagi small { font-size: 13px; margin-left: 4px; }
+  .str .big { font-size: 20px; }
+  .demo-znak { display: none; }
+}

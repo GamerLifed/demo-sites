@@ -1,176 +1,217 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-lak="vishnya">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Лак и точка — маникюр и педикюр у Саларьево</title>
-<meta name="description" content="Маникюр с покрытием, который держится 3–4 недели. Онлайн-запись на удобное время. Демо-проект.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../_base/base.css">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Лак и точка: маникюр у метро Саларьево</title>
+<meta name="description" content="Маникюр, который держится до следующей записи. Выберите цвет, соберите визит и запишитесь за минуту. Демо-проект.">
+<meta name="theme-color" content="#F4C1CA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Лак и точка: маникюр у метро Саларьево">
+<meta property="og:description" content="Выберите цвет, соберите визит и запишитесь за минуту. Демо-проект.">
+<meta property="og:image" content="https://gamerlifed.github.io/demo-sites/02_nails/img/prevyu.jpg">
+<link rel="icon" href="img/znachok.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/marmelad.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="vh propusk" href="#zapis">Сразу к записи</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#">Лак и точка</a>
-    <nav class="nav"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></nav>
-    <a class="btn btn-sm" href="#booking">Записаться</a>
-  </div>
+<header class="shapka">
+  <a class="logo" href="#verh">Лак и точка<i class="kap"></i></a>
+  <span class="demo-znak">демо-проект</span>
+  <button class="menu-kn" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav id="menu" aria-label="Разделы страницы">
+    <a href="#raboty">Работы</a>
+    <a href="#ceny">Цены</a>
+    <a href="#zapis">Запись</a>
+    <a href="#doroga">Как пройти</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1>Маникюр, который держится до&nbsp;следующей записи</h1>
-      <p class="lead">Аккуратная кутикула, ровное покрытие без сколов 3–4&nbsp;недели. Одна мастер, один клиент в&nbsp;кабинете, стерильные инструменты из&nbsp;крафт-пакета при вас.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#booking">Выбрать время</a>
-        <span class="hero-note">Маникюр с покрытием — от&nbsp;2&nbsp;200&nbsp;₽</span>
+<main>
+<!-- 1. Палец ставит точку в конце заголовка -->
+<section class="hero pole" id="verh">
+  <h1><span>Маникюр держится</span> <span>до&nbsp;следующей <em>записи<i class="kap" id="tochka"></i></em></span></h1>
+  <div class="ruka" id="ruka" role="img" aria-label="Женская рука с лаком выбранного цвета, указательный палец ставит точку в конце заголовка"></div>
+  <div class="primerka">
+    <fieldset>
+      <legend>Примерьте цвет</legend>
+      <b id="imya-laka" aria-hidden="true">Вишня</b>
+      <div class="kapli">
+        <label style="--c:#8B1230"><input class="vh" type="radio" name="lak" value="vishnya" checked><span class="vh">Вишня</span></label>
+        <label style="--c:#EAA0AE"><input class="vh" type="radio" name="lak" value="roza"><span class="vh">Роза</span></label>
+        <label style="--c:#F3E7E0"><input class="vh" type="radio" name="lak" value="moloko"><span class="vh">Молоко</span></label>
+        <label style="--c:#8DA891"><input class="vh" type="radio" name="lak" value="shalfey"><span class="vh">Шалфей</span></label>
+        <label style="--c:#2F4E78"><input class="vh" type="radio" name="lak" value="djinsa"><span class="vh">Джинса</span></label>
+        <label style="--c:#3A2036"><input class="vh" type="radio" name="lak" value="chernosliv"><span class="vh">Чернослив</span></label>
       </div>
-    </div>
-
-    <div class="palette" data-palette>
-      <div class="hand" aria-hidden="true">
-        <i style="--h:78%"></i><i style="--h:94%"></i><i style="--h:100%"></i><i style="--h:90%"></i><i style="--h:66%"></i>
-      </div>
-      <p class="palette-label">Примерьте оттенок: <b data-shade>Вишня</b></p>
-      <div class="drops" data-chips="shade">
-        <button type="button" aria-pressed="true"  data-c="#7A1730" data-label="Вишня" style="--c:#7A1730" aria-label="Вишня"></button>
-        <button type="button" aria-pressed="false" data-c="#D8B4A6" data-label="Нюд" style="--c:#D8B4A6" aria-label="Нюд"></button>
-        <button type="button" aria-pressed="false" data-c="#F3E6E1" data-label="Молочный" style="--c:#F3E6E1" aria-label="Молочный"></button>
-        <button type="button" aria-pressed="false" data-c="#8FA395" data-label="Шалфей" style="--c:#8FA395" aria-label="Шалфей"></button>
-        <button type="button" aria-pressed="false" data-c="#3A3540" data-label="Графит" style="--c:#3A3540" aria-label="Графит"></button>
-        <button type="button" aria-pressed="false" data-c="#C9573F" data-label="Терракот" style="--c:#C9573F" aria-label="Терракот"></button>
-      </div>
+    </fieldset>
+    <div class="cta">
+      <button class="btn" type="button" data-zapis>Выбрать время</button>
+      <small><span data-cena="gel">2 200 ₽</span>,<br>полтора часа</small>
     </div>
   </div>
 </section>
 
-<section class="sec" id="services">
-  <div class="wrap svc-grid">
-    <div class="sec-head"><h2>Услуги и цены</h2><p>Время указано с учётом снятия старого покрытия. Дизайн обсуждаем до начала работы, чтобы итог совпал с ожиданием.</p></div>
-    <div class="prices">
-      <div class="price-row"><span>Маникюр без покрытия<small>45 минут</small></span><b>от 1 200 ₽</b></div>
-      <div class="price-row"><span>Маникюр + гель-лак<small>1,5 часа</small></span><b>от 2 200 ₽</b></div>
-      <div class="price-row"><span>Укрепление гелем<small>+20 минут</small></span><b>от 500 ₽</b></div>
-      <div class="price-row"><span>Наращивание<small>2,5 часа</small></span><b>от 3 500 ₽</b></div>
-      <div class="price-row"><span>Педикюр + покрытие<small>1,5 часа</small></span><b>от 2 600 ₽</b></div>
-      <div class="price-row"><span>Дизайн, 1 ноготь<small>френч, точки, втирка</small></span><b>от 100 ₽</b></div>
+<!-- 2. Работы -->
+<section class="raboty" id="raboty">
+  <div class="zagolovok">
+    <h2>Выберите, какой хотите</h2>
+    <p>Нажмите «Хочу такой», и бот сразу запишет вас на этот дизайн: с ценой и нужным временем.</p>
+  </div>
+  <div class="setka">
+    <div class="lenta-rabot" tabindex="0" role="group" aria-label="Работы, листайте вбок">
+      <figure class="r1">
+        <img src="img/tochka-896.webp" srcset="img/tochka-640.webp 640w, img/tochka-896.webp 896w" sizes="(max-width:760px) 292px, 58vw" width="896" height="1152" loading="lazy" alt="Телесный маникюр с маленькой красной точкой у края каждого ногтя">
+        <figcaption><h3>Точка</h3><p data-rabota-cena="tochka">3 200 ₽, 1 ч 50 мин</p><button class="hochu" type="button" data-rabota="tochka">Хочу такой</button></figcaption>
+      </figure>
+      <figure class="r2">
+        <img src="img/nyud-896.webp" srcset="img/nyud-640.webp 640w, img/nyud-896.webp 896w" sizes="(max-width:760px) 292px, 40vw" width="896" height="1152" loading="lazy" alt="Розовый нюд на коротких ногтях мягкой квадратной формы">
+        <figcaption><h3>Нюд</h3><p data-rabota-cena="nyud">2 200 ₽, 1 ч 30 мин</p><button class="hochu" type="button" data-rabota="nyud">Хочу такой</button></figcaption>
+      </figure>
+      <figure class="r3">
+        <img src="img/shalfey-896.webp" srcset="img/shalfey-640.webp 640w, img/shalfey-896.webp 896w" sizes="(max-width:760px) 292px, 40vw" width="896" height="1152" loading="lazy" alt="Серо-зелёный маникюр, в руке ветка эвкалипта">
+        <figcaption><h3>Шалфей</h3><p data-rabota-cena="shalfey">2 200 ₽, 1 ч 30 мин</p><button class="hochu" type="button" data-rabota="shalfey">Хочу такой</button></figcaption>
+      </figure>
+      <figure class="r4">
+        <img src="img/chernyy-640.webp" srcset="img/chernyy-640.webp 640w, img/chernyy-896.webp 896w" sizes="(max-width:760px) 292px, 32vw" width="896" height="1152" loading="lazy" alt="Чёрный глянцевый маникюр, рука лежит на тёмной записной книжке">
+        <figcaption><h3>Чёрный глянец</h3><p data-rabota-cena="chernyy">2 200 ₽, 1 ч 30 мин</p><button class="hochu" type="button" data-rabota="chernyy">Хочу такой</button></figcaption>
+      </figure>
+      <figure class="r5">
+        <img src="img/french-640.webp" srcset="img/french-640.webp 640w, img/french-896.webp 896w" sizes="(max-width:760px) 292px, 32vw" width="896" height="1152" loading="lazy" alt="Классический френч: розовая основа и ровный белый край">
+        <figcaption><h3>Френч</h3><p data-rabota-cena="french">3 200 ₽, 1 ч 50 мин</p><button class="hochu" type="button" data-rabota="french">Хочу такой</button></figcaption>
+      </figure>
+      <figure class="r6">
+        <img src="img/vishnya-640.webp" srcset="img/vishnya-640.webp 640w, img/vishnya-896.webp 896w" sizes="(max-width:760px) 292px, 32vw" width="896" height="1152" loading="lazy" alt="Вишнёвый маникюр, в руке флакон лака того же цвета">
+        <figcaption><h3>Вишня</h3><p data-rabota-cena="vishnya">2 200 ₽, 1 ч 30 мин</p><button class="hochu" type="button" data-rabota="vishnya">Хочу такой</button></figcaption>
+      </figure>
+    </div>
+    <div class="svoya">
+      <h3>Есть своя картинка?</h3>
+      <p>Прикрепите её в чате с ботом. Мастер увидит дизайн до визита и скажет, сколько он займёт.</p>
+      <label class="hochu"><input class="vh" type="file" accept="image/*" id="kartinka">Прикрепить картинку</label>
     </div>
   </div>
 </section>
 
-<section class="sec sec-tint" id="works">
-  <div class="wrap">
-    <div class="sec-head"><h2>Работы</h2><p>Несколько дизайнов, которые чаще всего выбирают на этой неделе.</p></div>
-    <ul class="grid g4 works">
-      <li><div class="set set-french"><i></i><i></i><i></i><i></i><i></i></div><p>Молочный френч</p></li>
-      <li><div class="set set-cherry"><i></i><i></i><i></i><i></i><i></i></div><p>Вишня с акцентом</p></li>
-      <li><div class="set set-ombre"><i></i><i></i><i></i><i></i><i></i></div><p>Нюдовое омбре</p></li>
-      <li><div class="set set-dots"><i></i><i></i><i></i><i></i><i></i></div><p>Шалфей и точки</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="booking">
-  <div class="wrap">
-    <div class="booking" data-booking>
-      <div class="sec-head"><h2>Онлайн-запись</h2><p>Свободные окна на ближайшую неделю. После выбора времени придёт подтверждение в Telegram.</p></div>
-      <div class="bk-steps">
-        <div class="bk-step">
-          <h3>Услуга</h3>
-          <div class="chips" data-chips="service">
-            <button class="chip" type="button" aria-pressed="false">Маникюр + гель-лак</button>
-            <button class="chip" type="button" aria-pressed="false">Маникюр без покрытия</button>
-            <button class="chip" type="button" aria-pressed="false">Педикюр</button>
-            <button class="chip" type="button" aria-pressed="false">Наращивание</button>
-          </div>
-        </div>
-        <div class="bk-step">
-          <h3>День</h3>
-          <div class="chips" data-chips="day">
-            <button class="chip" type="button" aria-pressed="false" data-label="ср, 2 декабря">Ср 2</button>
-            <button class="chip" type="button" aria-pressed="false" data-label="чт, 3 декабря">Чт 3</button>
-            <button class="chip" type="button" aria-pressed="false" data-label="пт, 4 декабря" disabled>Пт 4</button>
-            <button class="chip" type="button" aria-pressed="false" data-label="сб, 5 декабря">Сб 5</button>
-            <button class="chip" type="button" aria-pressed="false" data-label="пн, 7 декабря">Пн 7</button>
-          </div>
-        </div>
-        <div class="bk-step">
-          <h3>Время</h3>
-          <div class="chips" data-chips="time">
-            <button class="chip" type="button" aria-pressed="false">10:00</button>
-            <button class="chip" type="button" aria-pressed="false" disabled>12:30</button>
-            <button class="chip" type="button" aria-pressed="false">15:00</button>
-            <button class="chip" type="button" aria-pressed="false">17:30</button>
-            <button class="chip" type="button" aria-pressed="false" disabled>20:00</button>
-          </div>
-        </div>
-      </div>
-      <div class="bk-bar">
-        <p class="booking-sum" aria-live="polite"></p>
-        <button class="btn booking-go" type="button">Записаться</button>
-      </div>
-      <p class="form-note">Демо-запись: данные никуда не отправляются.</p>
+<!-- 3. Визит: цена и время считаются сразу -->
+<section class="vizit pole" id="ceny">
+  <h2>Соберите свой визит</h2>
+  <p class="podskaz">Нажмите на ногти, где нужен дизайн. Цена и время пересчитаются сразу.</p>
+  <div class="ruka2" id="ruka2" role="group" aria-label="Дизайн на ногтях"></div>
+  <form class="spisok" id="vizit" onsubmit="return false">
+    <fieldset>
+      <legend class="vh">Что делаем</legend>
+      <label class="str"><input class="vh" type="radio" name="usluga" value="bez"><i class="nog"></i><span class="big">Без покрытия</span><i class="tochki"></i><span class="big" data-cena="bez">1 200 ₽</span><small>45 минут</small></label>
+      <label class="str"><input class="vh" type="radio" name="usluga" value="gel" checked><i class="nog"></i><span class="big">С гель-лаком</span><i class="tochki"></i><span class="big" data-cena="gel">2 200 ₽</span><small>1 ч 30 мин, снятие старого покрытия входит</small></label>
+      <label class="str"><input class="vh" type="radio" name="usluga" value="nar"><i class="nog"></i><span class="big">Наращивание</span><i class="tochki"></i><span class="big" data-cena="nar">3 500 ₽</span><small>2 ч 30 мин</small></label>
+      <label class="str"><input class="vh" type="radio" name="usluga" value="ped"><i class="nog"></i><span class="big">Педикюр с лаком</span><i class="tochki"></i><span class="big" data-cena="ped">2 600 ₽</span><small>1 ч 30 мин</small></label>
+    </fieldset>
+    <fieldset>
+      <legend class="h3">Добавить</legend>
+      <label class="str"><input class="vh" type="checkbox" id="ukreplenie"><i class="nog"></i><span class="big">Укрепление гелем</span><i class="tochki"></i><span class="big" data-cena="ukreplenie">500 ₽</span><small>плюс 20 минут</small></label>
+      <label class="str"><input class="vh" type="checkbox" id="dizayn"><i class="nog"></i><span class="big">Дизайн</span><i class="tochki"></i><span class="big" id="dizayn-cena">от 200 ₽</span><small id="dizayn-tekst">100 ₽ за ноготь, выбирайте ногти на фото</small></label>
+    </fieldset>
+    <div class="itog">
+      <output aria-live="polite"><b class="big" data-summa>2 200 ₽</b><small><span data-dlitelnost>1 ч 30 мин</span><span id="itog-cvet">, цвет «Вишня»</span></small></output>
+      <button class="btn" type="button" data-zapis>Выбрать время</button>
     </div>
-  </div>
+  </form>
 </section>
 
-<section class="sec sec-tint" id="reviews">
-  <div class="wrap">
-    <div class="sec-head"><h2>Отзывы</h2></div>
-    <div class="grid g3">
-      <figure class="review"><blockquote>Хожу четвёртый месяц. Покрытие спокойно доживает до следующей записи, а кутикула не отрастает «ступенькой».</blockquote><figcaption>Марина К.</figcaption></figure>
-      <figure class="review"><blockquote>Записалась онлайн в обед на вечер того же дня. Очень удобно, что видно свободные окна и не нужно переписываться.</blockquote><figcaption>Дарья С.</figcaption></figure>
-      <figure class="review"><blockquote>Принесла фото дизайна из Pinterest — получилось один в один. Отдельное спасибо за честный совет по длине.</blockquote><figcaption>Елена П.</figcaption></figure>
+<!-- 4. Бот прямо на странице -->
+<section class="zapis lak" id="zapis">
+  <div class="slova">
+    <h2>Запись за минуту, без звонка</h2>
+    <p class="opisanie">Бот показывает только те окна, куда поместится ваш визит. За день напомнит. Перенести или отменить запись можно одной кнопкой.</p>
+    <button class="btn master-kn" type="button" aria-expanded="false" aria-controls="master">Посмотреть глазами мастера</button>
+    <p class="snoska">Это демонстрация: бот отвечает прямо здесь, данные никуда не уходят.</p>
+    <div class="master" id="master" hidden></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="chat-verh"><i class="kap"></i><b>Лак и точка<small>бот записи, отвечает сразу</small></b></div>
+    <div class="chat-lenta" id="lenta" role="log" aria-live="polite" tabindex="0" aria-label="Переписка с ботом">
+      <p class="bot">Здравствуйте! Запишу вас на маникюр. Для записи нужен включённый JavaScript, или позвоните: +7 900 000-00-00.</p>
     </div>
+    <form class="chat-niz" id="imya-forma" hidden>
+      <input id="imya" type="text" maxlength="40" autocomplete="given-name" placeholder="Ваше имя" aria-label="Ваше имя">
+      <button class="btn" type="submit">Отправить</button>
+      <label class="soglasie"><input id="soglasen" type="checkbox"><span>Даю согласие на <a href="../_base/privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+    </form>
   </div>
 </section>
 
-<section class="sec" id="faq">
-  <div class="wrap">
-    <div class="sec-head"><h2>Вопросы</h2></div>
-    <div class="faq">
-      <details><summary>Сколько держится покрытие?</summary><p>В среднем 3–4 недели. Если в первые 7 дней появился скол, исправим бесплатно.</p></details>
-      <details><summary>Как обрабатываются инструменты?</summary><p>Три этапа: дезинфекция, очистка и сухожар. Крафт-пакет вскрываем при вас.</p></details>
-      <details><summary>Можно прийти с ребёнком?</summary><p>Лучше без него: в кабинете работают с лампой и материалами, которые детям трогать не стоит.</p></details>
-      <details><summary>Что если я опаздываю?</summary><p>Предупредите в Telegram. При опоздании больше 15 минут можем не успеть дизайн или перенесём запись.</p></details>
-    </div>
+<!-- 5. На что уходит время -->
+<section class="chas" id="chas">
+  <h2>Куда уходят полтора часа</h2>
+  <img class="foto" src="img/perchatki-640.webp" srcset="img/perchatki-640.webp 640w, img/perchatki-896.webp 896w" sizes="(max-width:760px) 92vw, 38vw" width="896" height="1152" loading="lazy" alt="Мастер в чёрных перчатках покрывает ногти клиентки лаком">
+  <div>
+    <ol class="shagi">
+      <li style="--s:0;--d:5"><span class="big">Вскрываю пакет при вас<small>5 минут</small></span><i></i></li>
+      <li style="--s:5;--d:15"><span class="big">Снимаю старый лак<small>15</small></span><i></i></li>
+      <li style="--s:20;--d:25"><span class="big">Кутикула и форма<small>25</small></span><i></i></li>
+      <li class="sprava-tel" style="--s:45;--d:15"><span class="big">База, выравниваю ноготь<small>15</small></span><i></i></li>
+      <li class="cvet sprava" style="--s:60;--d:20"><span class="big">Цвет в два слоя<small>20</small></span><i></i></li>
+      <li class="sprava" style="--s:80;--d:10"><span class="big">Топ и масло<small>10</small></span><i></i></li>
+    </ol>
+    <p>Лак уже твёрдый: можно сразу искать ключи в сумке.</p>
+  </div>
+  <div class="paket">
+    <div><h3>Точка на пакете темнеет при 180&nbsp;°C</h3><p>До вас инструменты час стоят в сухожаре. По точке видно, что пакет прошёл стерилизацию. Покажу её и вскрою пакет при вас.</p></div>
+    <img src="img/paket-640.webp" srcset="img/paket-640.webp 640w, img/paket-1120.webp 1120w" sizes="(max-width:760px) 92vw, 54vw" width="1008" height="672" loading="lazy" alt="Крафт-пакет для стерилизации с потемневшей точкой-индикатором">
   </div>
 </section>
 
-<section class="sec sec-cherry" id="contacts">
-  <div class="wrap contacts">
-    <div>
-      <h2>Как добраться</h2>
-      <p>5 минут пешком от метро Саларьево. Отдельный вход со двора, домофон «12».</p>
-    </div>
-    <ul class="contact-list">
-      <li><span>Адрес</span>Москва, ул. Примерная, 12</li>
-      <li><span>Часы</span>ежедневно 10:00–21:00</li>
-      <li><span>Телефон</span><a href="tel:+79000000000">+7 900 000-00-00</a></li>
-      <li><span>Telegram</span><a href="#">@lak_i_tochka_demo</a></li>
-    </ul>
+<!-- 6. Дорога -->
+<section class="doroga pole" id="doroga">
+  <img src="img/kabinet-640.webp" srcset="img/kabinet-640.webp 640w, img/kabinet-1120.webp 1120w" sizes="(max-width:760px) 100vw, 62vw" width="1008" height="672" loading="lazy" alt="Маникюрный кабинет на одного клиента: стол у окна, кресло и стул мастера">
+  <div>
+    <h2>Как пройти</h2>
+    <p>5 минут от метро Саларьево. Вход со двора, домофон 12. В кабинете только вы и мастер.</p>
+    <svg viewBox="0 0 400 216" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="Схема: от метро по дорожке между домами к дому 12, вход со двора">
+      <circle cx="24" cy="168" r="19"/><path d="M15 176v-16l9 10 9-10v16" stroke-width="2.8"/>
+      <path d="M52 166C124 160 116 96 186 96h72V62" stroke-dasharray=".1 11" stroke-linecap="round" stroke-width="6"/>
+      <rect x="286" y="18" width="100" height="112" rx="5"/><rect x="132" y="122" width="104" height="60" rx="5" opacity=".45"/><rect x="96" y="14" width="118" height="52" rx="5" opacity=".45"/>
+      <circle class="dom" cx="258" cy="40" r="17" stroke="none"/><ellipse cx="252" cy="34" rx="4.5" ry="3.6" fill="#fff" opacity=".8" stroke="none"/>
+      <g stroke="none" font-size="17" fill="currentColor"><text x="0" y="212">метро</text><text x="386" y="156" text-anchor="end">Примерная, 12</text><text x="386" y="176" text-anchor="end" opacity=".8">вход со двора</text></g>
+    </svg>
+    <small>Схема, не в масштабе</small>
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap">
-    <span>© Лак и точка</span>
-    <span class="demo-badge">Демо-проект. Студия вымышлена</span>
+<!-- 7. Вопросы -->
+<section class="voprosy" id="voprosy">
+  <h2>Вопросы</h2>
+  <div>
+    <details open><summary>Сколько держится?</summary><p>Три-четыре недели. Если за первые 7 дней появится скол, исправлю бесплатно.</p></details>
+    <details><summary>Можно прийти с ребёнком?</summary><p>Можно. Для него найдутся раскраски и планшет с мультиками.</p></details>
+    <details><summary>Что, если я опаздываю?</summary><p>До 15 минут подожду, всё успеем. Если дольше, перенесите запись кнопкой в боте: окно освободится, и вы выберете другое.</p></details>
+    <details><summary>Как платить?</summary><p>Переводом или наличными после визита. Предоплаты нет.</p></details>
+    <details><summary>Чем обрабатываете инструменты?</summary><p>Замачиваю в дезрастворе, мою, сушу и на час ставлю в сухожар при 180&nbsp;°C в крафт-пакете. Пилка и палочки одноразовые.</p></details>
   </div>
+</section>
+</main>
+
+<footer class="lak">
+  <div class="big imya-vo-vsyu" aria-hidden="true">Лак и точка<i class="kap"></i></div>
+  <div class="tri">
+    <p>Москва, ул. Примерная, 12<br>ежедневно 10:00–21:00</p>
+    <p>+7 900 000-00-00<br>запись через бота на этой странице</p>
+    <p><a href="../_base/privacy.html">Политика конфиденциальности</a></p>
+  </div>
+  <small>Демо-проект. Студия и мастер вымышлены, запись ненастоящая. Фотографии созданы нейросетью и показывают примеры дизайна, а не работы мастера.</small>
 </footer>
 
-<script src="../_base/base.js"></script>
-<script>
-const pal = document.querySelector('[data-palette]');
-pal.addEventListener('pick', e => {
-  pal.style.setProperty('--shade', e.detail.dataset.c);
-  pal.querySelector('[data-shade]').textContent = e.detail.dataset.label;
-});
-</script>
+<!-- Строка внизу экрана телефона -->
+<div class="niz" id="niz" hidden><i class="kap"></i><span><b class="big" data-summa>2 200 ₽</b><small data-dlitelnost>1 ч 30 мин</small></span><button class="btn" type="button" data-zapis>Выбрать время</button></div>
+
+<script src="js/data.js"></script>
+<script src="js/ruka.js"></script>
+<script src="js/app.js"></script>
+<script src="js/bot.js"></script>
 </body>
 </html>
