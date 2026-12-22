@@ -297,7 +297,7 @@ footer > small { display: block; max-width: 56em; margin-top: 44px; font-size: 1
   .vizit h2, .chas h2, .spisok { grid-column: 1; }
   .vizit { padding-bottom: 76px; }
   .podskaz { max-width: none; }
-  .ruka2 { position: relative; left: -20px; bottom: auto; width: 510px; margin: -34px 0 -44px; }
+  .ruka2 { position: relative; left: -48px; bottom: auto; width: 530px; margin: -34px 0 -44px; }       /* левый край запястья на фото срезан снизу, прячем его за край экрана */
   .ruka2 .ten { -webkit-mask-image: linear-gradient(#000 74%, #0000 97%); mask-image: linear-gradient(#000 74%, #0000 97%); }
   .str { grid-template-columns: 24px auto 1fr auto; gap: 2px 12px; padding: 14px 0; }
   .str .big { font-size: 23px; letter-spacing: -.02em; }
@@ -316,7 +316,7 @@ footer > small { display: block; max-width: 56em; margin-top: 44px; font-size: 1
   .master { margin: 24px -8px 0; padding: 18px; }
   .s-masterom .chat { display: none; }        /* на телефоне вид мастера встаёт на место чата */
 
-  .chas .foto { aspect-ratio: 5 / 4; object-position: 50% 60%; }
+  .chas .foto { aspect-ratio: 1; object-position: 50% 10%; }
   .shagi .big { font-size: 21px; }
   .shagi small { font-size: 15px; margin-left: 7px; }
   .shagi i { height: 32px; }
