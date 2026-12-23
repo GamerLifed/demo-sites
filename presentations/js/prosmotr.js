@@ -92,7 +92,19 @@
     if (vSpiske && ssylki[n - 1]) ssylki[n - 1].focus({ preventScroll: true });
   });
   otmetit(1);
-  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(sosedi));
+
+  /* По сети слайд едет до секунды. Поэтому, когда страница загрузилась, остальные тихо подтягиваются по одному,
+     а тот, на чей заголовок навели, — без очереди */
+  const ekonomiya = navigator.connection?.saveData;          // включена экономия трафика: заранее не грузим
+  const zaranee = async () => {
+    sosedi();
+    if (!ekonomiya) for (let n = 2; n <= VSEGO; n++) await vzyat(n).gotovo;
+  };
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(zaranee));
+  spisok.addEventListener('pointerover', e => {
+    const n = ssylki.indexOf(e.target.closest('a')) + 1;
+    if (n && n !== nomer) vzyat(n);
+  });
 
   /* ---------- Окно просмотра ---------- */
   const DEKI = {
@@ -105,8 +117,14 @@
   const okno = $('.ekran'), pole = $('.pole', okno), kadr = $('img', okno), imya = $('.imya', okno), kotoryy = $('.nomer', okno), oknoNazad = $('.nazad', okno), oknoDalshe = $('.dalshe', okno);
   let otkryta, k;
 
-  const adres = n => `${otkryta.papka}/slide-${dva(n)}${otkryta.vid || '.jpg'}`;
-  const perelistnut = async n => {
+  const chetkaya = (d, n) => `${d.papka}/slide-${dva(n)}${d.vid || '.jpg'}`;
+  const legkaya = (d, n) => `${d.papka}/slide-${dva(n)}-960.webp`;                       // 15–80 КБ
+  const podgotovit = d => {
+    if (d.gotova || ekonomiya) return;
+    d.gotova = true;
+    d.slaydy.forEach((_, i) => { new Image().src = legkaya(d, i + 1); });
+  };
+  const perelistnut = n => {
     if (n < 1 || n > otkryta.slaydy.length) return;
     k = n;
     imya.textContent = otkryta.imya;
@@ -114,16 +132,24 @@
     kray(oknoNazad, n === 1);
     kray(oknoDalshe, n === otkryta.slaydy.length);
     pole.classList.remove('krupno');
-    const src = adres(n), novaya = new Image();
-    novaya.src = src;
-    await novaya.decode().catch(() => {});
-    if (src !== adres(k)) return;
-    kadr.src = src;
-    kadr.alt = otkryta.slaydy[n - 1];
-    if (n < otkryta.slaydy.length) new Image().src = adres(n + 1);
+    /* Сразу показываем лёгкую картинку, чёткая встаёт на её место, как только загрузится */
+    const d = otkryta;
+    let stoit = 0;                                           // 0 — ещё ничего, 1 — лёгкая, 2 — чёткая
+    [legkaya(d, n), chetkaya(d, n)].forEach(async (src, i) => {
+      const uroven = i + 1, novaya = new Image();
+      novaya.src = src;
+      const celaya = await novaya.decode().then(() => true, () => false);
+      if (d !== otkryta || n !== k || stoit >= uroven) return;        // листнули дальше или чёткая успела раньше
+      if (!celaya && (uroven === 1 || stoit)) return;                 // не загрузилась — остаётся другая
+      stoit = uroven;
+      kadr.src = src;
+      kadr.alt = d.slaydy[n - 1];
+    });
+    if (n < d.slaydy.length) new Image().src = chetkaya(d, n + 1);
   };
   const otkryt = (deka, n = 1, vesEkran = false) => {
     otkryta = DEKI[deka];
+    podgotovit(otkryta);
     kadr.removeAttribute('src');
     if (vesEkran && document.fullscreenEnabled) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
     okno.showModal();
@@ -132,11 +158,14 @@
 
   $('.ves', panel).addEventListener('click', () => otkryt('vertikal', nomer, true));
   slot.addEventListener('click', () => { if (!telefon.matches) otkryt('vertikal', nomer, true); });
-  $$('.otkryt').forEach(a => a.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    otkryt(a.dataset.deka);
-  }));
+  $$('.otkryt').forEach(a => {
+    ['pointerover', 'focus'].forEach(s => a.addEventListener(s, () => podgotovit(DEKI[a.dataset.deka])));   // навели — уже грузим
+    a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      otkryt(a.dataset.deka);
+    });
+  });
   oknoNazad.addEventListener('click', () => perelistnut(k - 1));
   oknoDalshe.addEventListener('click', () => perelistnut(k + 1));
   $('.zakryt', okno).addEventListener('click', () => okno.close());

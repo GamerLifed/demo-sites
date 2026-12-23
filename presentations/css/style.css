@@ -113,11 +113,12 @@ h2{font-weight:700;font-size:clamp(35px,5.2vw,88px);line-height:.98;letter-spaci
 .podval a{flex:none;padding:11px 0;color:#fff}
 
 /* Окно просмотра */
-.ekran{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:var(--noch);color:#fff}
-.ekran[open]{display:grid;grid-template-rows:minmax(0,1fr) 60px}
+.ekran{--niz:60px;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:var(--noch);color:#fff}
+.ekran[open]{display:grid;grid-template-rows:minmax(0,1fr) var(--niz)}
 .ekran::backdrop{background:var(--noch)}
 .pole{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
-.pole img{width:auto;max-width:100%;max-height:100%;object-fit:contain}
+/* Размер не от файла: сначала стоит лёгкая картинка 960, потом чёткая 1920, и слайд не должен прыгать */
+.pole img{width:min(100%,1920px,(100dvh - var(--niz))*16/9);aspect-ratio:16/9;max-width:100%;max-height:100%;object-fit:contain}
 .pole.krupno{display:flex;overflow:auto;touch-action:auto}
 .pole.krupno img{flex:none;width:240vw;max-width:none;max-height:none;margin:auto}
 .sovet{display:none}
@@ -166,7 +167,7 @@ h2{font-weight:700;font-size:clamp(35px,5.2vw,88px);line-height:.98;letter-spaci
   .shirokiy{margin-top:28px;width:calc(100% + var(--m)*2);max-width:none;margin-inline:calc(var(--m)*-1)}
   .stopka{gap:6px}
   .pult{height:58px}
-  .ekran[open]{grid-template-rows:minmax(0,1fr) 58px}
+  .ekran{--niz:58px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
