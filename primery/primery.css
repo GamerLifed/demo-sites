@@ -1,0 +1,110 @@
+/* «Все примеры»: тёмный зал, как в портфолио, но все работы на одной стене. Свет остаётся на той, на которую смотрят. */
+@font-face {
+  font-family: "Onest"; src: url("onest-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest"; src: url("onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20BD, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #0d0d0e;
+  --text: #ece8e1;
+  --muted: #a29e97;
+  --pad: clamp(16px, 2.6vw, 40px);
+  --gap: clamp(20px, 2.2vw, 36px);
+  --radius: clamp(14px, 1.4vw, 22px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 64px) var(--pad) clamp(56px, 7vw, 112px);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.5 "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul { margin: 0; padding: 0; }
+picture, img { display: block; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-bottom: clamp(28px, 3.4vw, 56px);
+}
+h1 {
+  margin-left: -.05em;
+  font-weight: 200;
+  font-size: clamp(3.25rem, 9vw, 9.5rem);
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+.top p { max-width: 36ch; color: var(--muted); font-size: 1.0625rem; }
+
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px var(--gap);
+  list-style: none;
+}
+.work { position: relative; }
+.work picture { overflow: hidden; border-radius: var(--radius); background: #151517; }
+.work img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 58%;
+  transition: filter .5s;
+}
+.work h2 {
+  margin-top: 16px;
+  font-weight: 300;
+  font-size: clamp(1.625rem, 2.3vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.work p { max-width: 64ch; margin-top: 6px; color: var(--muted); }
+.work a { color: inherit; text-decoration: none; }
+.work a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* нажимается вся карточка */
+.work a:focus-visible { outline: none; }
+.work a:focus-visible::after { outline: 2px solid var(--text); outline-offset: 4px; }
+
+@media (min-width: 40em) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work img { aspect-ratio: 4 / 3; object-position: 78% 50%; }
+  .work--tall img { object-position: 100% 50%; }
+}
+
+@media (min-width: 62.5em) {
+  .wall { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gap); }
+  .work { grid-column: span 6; display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-bottom: clamp(40px, 4vw, 64px); }  /* названия в ряду — на одной линии */
+  .work--wide { grid-column: span 8; }
+  .work--tall { grid-column: span 4; }
+  .work img { aspect-ratio: 16 / 9; object-position: 50% 50%; }
+  .work--tall picture { position: relative; }                                       /* высота — как у широкой соседки */
+  .work--tall img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 54%; }
+}
+
+/* свет остаётся на той работе, на которую навели или до которой дошли с клавиатуры */
+@media (hover: hover) {
+  .wall:has(.work:hover) .work:not(:hover) img { filter: brightness(.42) saturate(.8); }
+}
+.wall:has(a:focus-visible) .work:not(:has(a:focus-visible)) img { filter: brightness(.42) saturate(.8); }
+
+/* каждая работа зажигается, когда до неё доходят при прокрутке; где браузер так не умеет — горит сразу */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work picture { animation: light-on linear both; animation-timeline: view(); animation-range: entry 5% entry 65%; }
+  }
+}
+@keyframes light-on { from { filter: brightness(.12) saturate(.5); } }

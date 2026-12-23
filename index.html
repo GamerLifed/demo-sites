@@ -1,19 +1,93 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Демо-проекты</title>
-<style>body{font:18px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:32px 20px;color:#1b1d20;background:#f7f7f4}h1{font-size:28px;line-height:1.2}li{margin:10px 0}a{color:#1e3fa6}</style></head>
-<body><h1>Демо-проекты</h1><p>Компании вымышленные, это примеры работ. Формы ничего не отправляют.</p>
-<h2>Сайты</h2>
-<ul>
-<li><a href="01_gruz/">«Трасса 21»: грузоперевозки</a></li>
-<li><a href="02_nails/">«Лак и точка»: мастер маникюра, онлайн-запись</a></li>
-<li><a href="03_remont/">«Ровный угол»: ремонт квартир, калькулятор</a></li>
-<li><a href="04_auto/">«Бокс 7»: автосервис</a></li>
-<li><a href="05_math/">«Квадрат»: репетитор по математике</a></li>
-<li><a href="https://gamerlifed.github.io/severny-karkas-demo/">«Северный каркас»: сайт строительной компании</a></li>
-</ul>
-<h2>Видео и презентации</h2>
-<ul>
-<li><a href="video/">Видео: нарезка в Reels и шоурил</a></li>
-<li><a href="presentations/">Презентации</a></li>
-</ul></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0d0e">
+  <title>Все примеры: сайты, бот записи, презентации, видео</title>
+  <meta name="description" content="Восемь демо-проектов: сайты, бот записи, презентации и видео. Компании вымышленные.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Все примеры">
+  <meta property="og:description" content="Шесть сайтов, бот записи, презентации и видео. Демо-проекты.">
+  <meta property="og:image" content="https://gamerlifed.github.io/demo-sites/primery/prevyu.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0d0e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e3c68f'/%3E%3C/svg%3E">
+  <link rel="preload" href="primery/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="primery/primery.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <h1>Все примеры</h1>
+    <p>Шесть сайтов, бот записи, презентации и&nbsp;видео. Компании вымышленные, формы ничего не&nbsp;отправляют.</p>
+  </header>
+
+  <main>
+    <ul class="wall">
+      <li class="work work--wide">
+        <picture>
+          <source media="(max-width: 39.99em)" srcset="primery/karkas-m.webp" width="648" height="864">
+          <img src="primery/karkas.webp" srcset="primery/karkas-960.webp 960w, primery/karkas.webp 1536w" sizes="(min-width: 62.5em) 66vw, 50vw" width="1536" height="864" alt="Сайт «Северный каркас» на ноутбуке, рядом сосновые бруски">
+        </picture>
+        <h2><a href="https://gamerlifed.github.io/severny-karkas-demo/">Северный каркас</a></h2>
+        <p>Сайт компании на&nbsp;19&nbsp;страниц: проекты домов, калькулятор, стройка по&nbsp;этапам</p>
+      </li>
+      <li class="work work--tall">
+        <picture>
+          <source media="(min-width: 40em) and (max-width: 62.49em)" srcset="primery/nails-960.webp" width="960" height="540">
+          <img src="primery/nails-m.webp" width="648" height="864" alt="Два смартфона: сайт мастера маникюра «Лак и точка» и его бот записи">
+        </picture>
+        <h2><a href="02_nails/">Лак и&nbsp;точка</a></h2>
+        <p>Сайт мастера маникюра и&nbsp;бот записи</p>
+      </li>
+      <li class="work work--tall">
+        <picture>
+          <source media="(min-width: 40em) and (max-width: 62.49em)" srcset="primery/video-960.webp" width="960" height="540">
+          <img src="primery/video-m.webp" width="648" height="864" alt="Термокружка «Тёпло» с паром и смартфон с роликом о ней" loading="lazy" decoding="async">
+        </picture>
+        <h2><a href="video/">Тёпло</a></h2>
+        <p>Видео: ролик о&nbsp;товаре и&nbsp;три Reels из&nbsp;подкаста</p>
+      </li>
+      <li class="work work--wide">
+        <picture>
+          <source media="(max-width: 39.99em)" srcset="primery/slides-m.webp" width="648" height="864">
+          <img src="primery/slides.webp" srcset="primery/slides-960.webp 960w, primery/slides.webp 1536w" sizes="(min-width: 62.5em) 66vw, 50vw" width="1536" height="864" alt="Слайд «Ферма в 20 минутах от кухни» на стене переговорной" loading="lazy" decoding="async">
+        </picture>
+        <h2><a href="presentations/">Вертикаль</a></h2>
+        <p>Презентации: для инвесторов, коммерческое предложение, о&nbsp;компании, учебные</p>
+      </li>
+      <li class="work">
+        <picture>
+          <source media="(max-width: 39.99em)" srcset="primery/remont-m.webp" width="648" height="864">
+          <img src="primery/remont.webp" srcset="primery/remont-960.webp 960w, primery/remont.webp 1536w" sizes="50vw" width="1536" height="864" alt="Сайт ремонта квартир «Ровный угол» на ноутбуке, рядом малярная лента и кельма" loading="lazy" decoding="async">
+        </picture>
+        <h2><a href="03_remont/">Ровный угол</a></h2>
+        <p>Ремонт квартир: план с&nbsp;размерами, калькулятор, «до&nbsp;и&nbsp;после»</p>
+      </li>
+      <li class="work">
+        <picture>
+          <source media="(max-width: 39.99em)" srcset="primery/box-m.webp" width="648" height="864">
+          <img src="primery/box.webp" srcset="primery/box-960.webp 960w, primery/box.webp 1536w" sizes="50vw" width="1536" height="864" alt="Сайт автосервиса «Бокс 7» на ноутбуке на верстаке, рядом ключ и красная лампа" loading="lazy" decoding="async">
+        </picture>
+        <h2><a href="04_auto/">Бокс&nbsp;7</a></h2>
+        <p>Автосервис: свободные посты на&nbsp;сегодня и&nbsp;цены на&nbsp;работы</p>
+      </li>
+      <li class="work">
+        <picture>
+          <source media="(max-width: 39.99em)" srcset="primery/gruz-m.webp" width="648" height="864">
+          <img src="primery/gruz.webp" srcset="primery/gruz-960.webp 960w, primery/gruz.webp 1536w" sizes="50vw" width="1536" height="864" alt="Сайт грузоперевозок «Трасса 21» на ноутбуке, стоящем на картонной коробке" loading="lazy" decoding="async">
+        </picture>
+        <h2><a href="01_gruz/">Трасса&nbsp;21</a></h2>
+        <p>Грузоперевозки: дорожный указатель и&nbsp;цена по&nbsp;размеру кузова</p>
+      </li>
+      <li class="work">
+        <picture>
+          <source media="(max-width: 39.99em)" srcset="primery/math-m.webp" width="648" height="864">
+          <img src="primery/math.webp" srcset="primery/math-960.webp 960w, primery/math.webp 1536w" sizes="50vw" width="1536" height="864" alt="Сайт репетитора по математике «Квадрат» на ноутбуке, рядом тетрадь и ручка" loading="lazy" decoding="async">
+        </picture>
+        <h2><a href="05_math/">Квадрат</a></h2>
+        <p>Репетитор по&nbsp;математике: тетрадный лист с&nbsp;решением и&nbsp;график баллов</p>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
