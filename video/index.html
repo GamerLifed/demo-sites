@@ -1,15 +1,109 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Демо-проекты: видео</title>
-<style>body{font:18px/1.6 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:32px 20px;color:#1b1d20;background:#f7f7f4}h1{font-size:28px;line-height:1.2}h2{font-size:21px;margin:40px 0 12px}a{color:#1e3fa6}video,img{display:block;width:100%;height:auto;border-radius:8px}img{margin:0 0 12px;aspect-ratio:16/9;background:#e6e6e1}small{color:#5b6166}</style></head>
-<body><p><a href="../">← Все примеры</a></p>
-<h1>Примеры видео</h1>
-<h2>Нарезка подкаста в Reels (было → стало)</h2>
-<p>Учебный пример на настоящей съёмке, не заказ клиента: кадр по говорящему, субтитры, плашки, музыка. 37 секунд.</p>
-<video controls preload="metadata" playsinline poster="podcast.jpg" src="podcast.mp4"></video>
-<p><small>Фрагменты: <a href="https://www.youtube.com/watch?v=RLxm7V54leQ">«Илюха MD и Дмитрий Сумбаев — Подкаст без монтажа»</a>, канал «Илюха MD» (Илья Арятиков), гость Дмитрий Сумбаев, лицензия <a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a>. Изменения: нарезка, кадрирование 9:16, субтитры, плашки, музыка. Музыка: HoliznaCC0 — Shimmer, Birds (CC0); Music for Creators — Relaxing Easy Corporate (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</small></p>
-<h2>Шоурил: один товар, четыре видео</h2>
-<p>Демо-ролик, 62 секунды: анимация логотипа, видеообложка для маркетплейса, вертикальный ролик с субтитрами, моушн-графика. Бренд «ТЁПЛО» и характеристики товара вымышленные.</p>
-<video controls preload="metadata" playsinline poster="poster.jpg" src="showreel.mp4"></video>
-<p><small>3D — Blender, освещение — Poly Haven (CC0). Музыка: Soularflair — <a href="https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/clockwork-electronica-chilled-would-suit-montage-scene/">Clockwork</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), взят фрагмент и сведён с эффектами.</small></p>
-</body></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Один подкаст — три Reels, один товар — один дубль: примеры видео</title>
+<meta name="description" content="Подкаст превратился в три вертикальных ролика с субтитрами, термокружка — в 3D-ролик на 14 секунд без склеек. Демо-проекты.">
+<meta name="theme-color" content="#121116">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Один подкаст — три Reels, один товар — один дубль">
+<meta property="og:description" content="Нарезка подкаста и 3D-ролик о товаре на 14 секунд без склеек. Демо-проекты.">
+<meta property="og:image" content="https://gamerlifed.github.io/demo-sites/video/img/prevyu.jpg">
+<link rel="icon" href="img/znachok.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="propusk" href="#podcast">Сразу к роликам</a>
+
+<header class="shapka">
+  <h1>Видео</h1>
+  <span>демо-проекты</span>
+  <a href="../">Все примеры</a>
+</header>
+
+<main>
+<!-- 1. Две работы на одном экране: из широкого кадра выходят три Reels; ролик, в котором черновик и готовая картинка идут вместе -->
+<section class="hero">
+  <h2 class="z z1">Один подкаст&nbsp;— <br>три Reels</h2>
+  <a class="veer" href="podcast.mp4" data-rolik="Из&nbsp;подкаста в&nbsp;Reels" data-podpis="Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY" tabindex="-1" aria-hidden="true">
+    <img class="ish" src="img/istochnik-640.webp" width="1280" height="720" alt="" draggable="false">
+    <img class="v3" src="img/veer-3-360.webp" srcset="img/veer-3-360.webp 360w, img/veer-3-720.webp 720w" sizes="(max-width: 760px) 40vw, 14vw" width="720" height="1280" alt="" draggable="false">
+    <img class="v2" src="img/veer-2-360.webp" srcset="img/veer-2-360.webp 360w, img/veer-2-720.webp 720w" sizes="(max-width: 760px) 46vw, 16vw" width="720" height="1280" alt="" draggable="false">
+    <img class="v1" src="img/veer-1-720.webp" srcset="img/veer-1-360.webp 360w, img/veer-1-720.webp 720w" sizes="(max-width: 760px) 52vw, 18vw" width="720" height="1280" alt="" draggable="false" fetchpriority="high">
+  </a>
+
+  <div class="niz n1">
+    <a class="kn" href="podcast.mp4" data-rolik="Из&nbsp;подкаста в&nbsp;Reels" data-podpis="Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Смотреть 37&nbsp;секунд</a>
+    <small>Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY</small>
+  </div>
+
+  <h2 class="z z2">Один товар&nbsp;— <br>один дубль</h2>
+  <div class="para">
+    <video src="teplo-para.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <canvas width="1280" height="720" role="img" aria-label="Ролик о термокружке: слева плоский черновик, справа готовая картинка, движение у них одно"></canvas>
+    <noscript><img src="img/teplo-para-1280.webp" width="1280" height="720" alt="Кадр из ролика: кружку делит линия, слева плоский черновик, справа готовая картинка с паром"></noscript>
+    <div class="liniya" role="slider" tabindex="0" aria-label="Граница между черновиком и готовым роликом" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="ch">черновик</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i><span class="go">готово</span></div>
+    <button class="pauza" type="button" aria-label="Остановить ролик"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+
+  <div class="niz n2">
+    <a class="kn" href="teplo.mp4" data-rolik="Термокружка «Тёпло»" data-podpis="Бренд вымышленный. Музыка: HoliznaCC0, Shimmer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Со&nbsp;звуком, 14&nbsp;секунд</a>
+    <small>Сначала согласуем движение на&nbsp;черновике, потом делаем картинку</small>
+  </div>
+</section>
+
+<!-- 2. Подкаст: готовые Reels, как сделано, авторы. Подпись CC BY обязательна, не прятать -->
+<section class="podkast" id="podcast">
+  <div class="tekst">
+    <h2>Кадр идёт за&nbsp;тем, кто говорит</h2>
+    <p>Подкаст длится 44&nbsp;минуты и&nbsp;снят горизонтально. Из&nbsp;него вышли три вертикальных ролика с&nbsp;субтитрами по&nbsp;словам, плашками и&nbsp;музыкой под голос.</p>
+    <a class="kak" href="podcast.mp4" data-rolik="Из&nbsp;подкаста в&nbsp;Reels" data-podpis="Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY">
+      <span class="kadr"><img src="img/podcast-640.webp" srcset="img/podcast-640.webp 640w, img/podcast-1280.webp 1280w" sizes="(max-width: 1000px) 100vw, 31vw" width="1280" height="720" loading="lazy" alt="Было: широкий кадр с двумя собеседниками, розовая рамка на госте. Стало: вертикальный ролик с субтитрами"><b class="igra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></b></span>
+      <span>Было и&nbsp;стало за&nbsp;37&nbsp;секунд</span>
+    </a>
+  </div>
+
+  <div class="roliki">
+    <ul class="reels">
+      <li><a href="reel-1.mp4" data-rolik="Reels, 52&nbsp;секунды" data-podpis="Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY" data-vert><span class="kadr"><img src="img/reel-1-360.webp" srcset="img/reel-1-360.webp 360w, img/reel-1-720.webp 720w" sizes="(max-width: 560px) 62vw, (max-width: 1000px) 31vw, 20vw" width="720" height="1280" loading="lazy" alt="Гость подкаста крупно, плашка «Я не коуч»"><b class="igra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></b></span><span>52&nbsp;секунды</span></a></li>
+      <li><a href="reel-2.mp4" data-rolik="Reels, 42&nbsp;секунды" data-podpis="Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY" data-vert><span class="kadr"><img src="img/reel-2-360.webp" srcset="img/reel-2-360.webp 360w, img/reel-2-720.webp 720w" sizes="(max-width: 560px) 62vw, (max-width: 1000px) 31vw, 20vw" width="720" height="1280" loading="lazy" alt="Ведущий подкаста у микрофона, плашка «В 3 раза сильнее»"><b class="igra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></b></span><span>42&nbsp;секунды</span></a></li>
+      <li><a href="reel-3.mp4" data-rolik="Reels, 24&nbsp;секунды" data-podpis="Подкаст «Илюха&nbsp;MD», лицензия CC&nbsp;BY" data-vert><span class="kadr"><img src="img/reel-3-360.webp" srcset="img/reel-3-360.webp 360w, img/reel-3-720.webp 720w" sizes="(max-width: 560px) 62vw, (max-width: 1000px) 31vw, 20vw" width="720" height="1280" loading="lazy" alt="Гость подкаста крупно, плашка «Говорить всё прямо»"><b class="igra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></b></span><span>24&nbsp;секунды</span></a></li>
+    </ul>
+    <p class="avtory">Фрагменты: <a href="https://www.youtube.com/watch?v=RLxm7V54leQ">«Илюха MD и&nbsp;Дмитрий Сумбаев&nbsp;— Подкаст без монтажа»</a>, канал «Илюха MD» (Илья Арятиков), гость Дмитрий Сумбаев, лицензия <a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY</a>. Изменения: нарезка, кадрирование 9:16, субтитры, плашки, музыка. Музыка: HoliznaCC0&nbsp;— Shimmer, Birds (CC0); Music for Creators&nbsp;— Relaxing Easy Corporate (<a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>).</p>
+  </div>
+</section>
+
+<!-- 3. Три кадра из середины «Тёпло»: каждый в размере своей площадки -->
+<section class="okna">
+  <h2>Кадр под каждую площадку</h2>
+  <p class="vvod">Кружка нарисована в&nbsp;3D. Сменить цвет, фон или формат можно без новой съёмки.</p>
+  <ul>
+    <li><img src="img/okno-34-402.webp" srcset="img/okno-34-402.webp 402w, img/okno-34-803.webp 803w" sizes="(max-width: 760px) 54vw, 31vw" width="803" height="1080" loading="lazy" alt="Оранжевая кружка на бежевом фоне среди кофейных зёрен, надпись «6 ч держит тепло»"><span>3:4, карточка товара</span></li>
+    <li><img src="img/okno-916-302.webp" srcset="img/okno-916-302.webp 302w, img/okno-916-603.webp 603w" sizes="(max-width: 760px) 40vw, 23vw" width="603" height="1080" loading="lazy" alt="Голубая кружка среди кубиков льда, надпись «12 ч держит холод»"><span>9:16, Reels</span></li>
+    <li><img src="img/okno-11-538.webp" srcset="img/okno-11-538.webp 538w, img/okno-11-1075.webp 1075w" sizes="(max-width: 760px) 92vw, 41vw" width="1075" height="1080" loading="lazy" alt="Зелёная кружка в тени пальмовых листьев, надпись «450 миллилитров»"><span>1:1, пост в&nbsp;ленте</span></li>
+  </ul>
+  <p class="eshchyo">Так же делаю видеообложки для Wildberries и&nbsp;Ozon, анимацию логотипа, субтитры к&nbsp;готовому видео и&nbsp;ролики из&nbsp;фото и&nbsp;текста.</p>
+</section>
+</main>
+
+<footer class="podval">
+  <p>Это учебные работы, не&nbsp;заказы клиентов. Бренд «ТЁПЛО», 6&nbsp;и&nbsp;12&nbsp;часов и&nbsp;450&nbsp;мл придуманы для ролика. Кружка, кофе, пар и&nbsp;звуки сделаны в&nbsp;Blender и&nbsp;кодом, музыка: HoliznaCC0&nbsp;— <a href="https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/shimmer-lofi-chill/">Shimmer</a>&nbsp;(CC0).</p>
+  <a class="vse" href="../">Все примеры</a>
+</footer>
+
+<!-- Окно просмотра, одно на все ролики -->
+<dialog class="ekran" aria-label="Просмотр ролика">
+  <div class="pole"><video controls playsinline preload="none"></video></div>
+  <div class="pult">
+    <p><b class="imya"></b> <span class="podpis"></span></p>
+    <button class="kn zakryt" type="button">Закрыть</button>
+  </div>
+</dialog>
+
+<script src="js/video.js" defer></script>
+</body>
+</html>
