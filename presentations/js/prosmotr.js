@@ -102,12 +102,13 @@
   });
   otmetit(1);
 
-  /* По сети слайд едет до секунды. Поэтому, когда страница загрузилась, остальные тихо подтягиваются по одному,
-     а тот, на чей заголовок навели, — без очереди */
+  /* По сети слайд едет до секунды. Поэтому, когда страница загрузилась, остальные подтягиваются по три сразу
+     (по одному — 5 секунд на все, по три — 2), а тот, на чей заголовок навели, — без очереди */
   const ekonomiya = navigator.connection?.saveData;          // включена экономия трафика: заранее не грузим
   const zaranee = async () => {
     sosedi();
-    if (!ekonomiya) for (let n = 2; n <= VSEGO; n++) await vzyat(n).gotovo;
+    if (ekonomiya) return;
+    for (let n = 2; n <= VSEGO; n += 3) await Promise.all([n, n + 1, n + 2].filter(x => x <= VSEGO).map(x => vzyat(x).gotovo));
   };
   addEventListener('load', () => (window.requestIdleCallback || setTimeout)(zaranee));
   spisok.addEventListener('pointerover', e => {
