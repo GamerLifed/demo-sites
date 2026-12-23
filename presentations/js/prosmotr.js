@@ -43,9 +43,18 @@
     img.removeAttribute('fetchpriority');
     return p;
   };
-  const zagruzit = p => $('img', p).decode().catch(() => {});
-  const zapas = new Map();                                   // соседние слайды грузим заранее
-  const vzyat = n => { if (!zapas.has(n)) { const p = kartinka(n); zapas.set(n, { p, gotovo: zagruzit(p) }); } return zapas.get(n); };
+  const zapas = new Map();                                   // слайды, загруженные заранее
+  const vzyat = n => {
+    if (!zapas.has(n)) {
+      const p = kartinka(n), slayd = { p };
+      slayd.gotovo = $('img', p).decode().then(() => true, () => false).then(celaya => {
+        if (!celaya && zapas.get(n) === slayd) zapas.delete(n);       // сбой сети: битую не храним, в следующий раз загрузим заново
+        return celaya;
+      });
+      zapas.set(n, slayd);
+    }
+    return zapas.get(n);
+  };
   const sosedi = () => [nomer + 1, nomer - 1].forEach(n => { if (n >= 1 && n <= VSEGO) vzyat(n); });
 
   const otmetit = n => {
@@ -62,8 +71,8 @@
     if (n < 1 || n > VSEGO || n === nomer) return;
     nomer = n;
     otmetit(n);
-    const { p, gotovo } = vzyat(n);
-    await gotovo;
+    let { p, gotovo } = vzyat(n);
+    if (!await gotovo && n === nomer) { ({ p, gotovo } = vzyat(n)); await gotovo; }      // не загрузился — ещё одна попытка
     if (n !== nomer) return;                                 // пока грузился, выбрали другой
     zapas.delete(n);
     const starye = [...slot.children].filter(e => e !== p);
